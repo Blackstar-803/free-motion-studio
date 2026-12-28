@@ -1,0 +1,5 @@
+{"style":"impact","palette":"alerte","scenes":[
+{"type":"message","duree":4,"pill":"Exemple","titre":["Un message","étrange"],"texte":"Votre compte sera bloqué. Cliquez ici."},
+{"type":"chiffre","duree":3,"palette":"creme","titre":["Le prix"],"libelle":"Exemple","valeur":75000,"unite":"FCFA"},
+{"type":"liste","duree":4,"palette":"cuivre","titre":["Trois réflexes"],"items":["Vérifie","Ne clique pas","Signale"]},
+{"type":"fin","duree":3,"palette":"rouge","titre":["Reste","vigilant"],"bouton":"Abonne-toi","infos":"@exemple"}]}

@@ -2,7 +2,7 @@
 
 ## Dans Claude
 1. Active l'exécution de code (réglages de Claude).
-2. Va sur https://claude.ai/plugins → **Add → Upload plugin**, puis choisis `free-motion-studio-v3.zip`.
+2. Va sur https://claude.ai/plugins → **Add → Upload plugin**, puis choisis `free-motion-studio-main.zip`.
 3. Si la version 2 est déjà installée, désactive-la ou supprime-la (menu à trois points) pour éviter un doublon. Garde son ZIP.
 4. Nouvelle conversation : « Crée une publicité de 15 secondes pour mon produit » et joins une photo.
 

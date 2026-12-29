@@ -1,0 +1,5 @@
+{"titre_video":"Exemple publicité produit","direction":"luxe","duree_cible":13,"scenes":[
+{"type":"produit","forme":"bouteille","marque":"AURA","mouvement":"revelation","duree":4,"titre":["Découvre","Aura"]},
+{"type":"produit","forme":"boite","marque":"AURA","mouvement":"tour","duree":4,"typo":"cinetique","titre":["Sous tous","les angles"]},
+{"type":"liste","duree":3,"titre":["Exemple"],"items":["Argument un","Argument deux"]},
+{"type":"fin","duree":2,"titre":["Commande"],"bouton":"Écris-nous"}]}

@@ -3,4 +3,7 @@
 apercu*.png
 video.json
 !exemples/video.json
+*.avant-calage.json
+storyboard.md
 __pycache__/
+.images_*/

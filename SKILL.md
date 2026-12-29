@@ -1,11 +1,14 @@
 ---
 name: free-motion-studio
-description: Créer des vidéos verticales 9:16 en motion design (TikTok, Reels, Shorts) avec effets sonores et voix off, à partir d'un petit fichier JSON. Utiliser pour toute demande de vidéo courte animée.
+description: Créer des vidéos verticales 9:16 en motion design (TikTok, Reels, Shorts) avec effets sonores et voix off, à partir d'un petit fichier JSON. Gère aussi les publicités de produit en 3D (boîte, canette, bouteille, téléphone), le storyboard et le calage sur la voix. Utiliser pour toute demande de vidéo courte animée ou de publicité vidéo.
 ---
 # Économie de tokens (obligatoire)
-- Écrire seulement `video.json`, puis lancer `scripts/make.py`. **Ne jamais lire ni réécrire** `make.py` ou `template.html`, sauf erreur ou demande explicite.
+- Écrire seulement `video.json`, puis lancer `scripts/make.py`. **Ne jamais lire ni réécrire** `scripts/`, `template.html` ou `studio.js`, sauf erreur ou demande explicite.
 - Pour une retouche, modifier uniquement la ligne concernée.
 - Un seul aperçu image avant le rendu. Réponses courtes.
+
+# 0. Comprendre le brief
+Relever ce que la personne a déjà dit : produit, objectif, public, plateforme, durée. S'il manque le **produit** ou l'**objectif**, les demander en une seule question avec le premier envoi. Pour une publicité, lire `references/brief.md` (directions artistiques et valeurs par défaut).
 
 # 1. Questions (BLOQUANT)
 Avant tout script, tout plan et toute commande, poser **seulement** les questions ci-dessous, puis **attendre la réponse**. Ne rien choisir à la place de la personne. Retirer une ligne uniquement si elle y a déjà répondu explicitement.
@@ -44,11 +47,32 @@ Voix « crée-la » : seulement si un outil vocal est installé ; sinon le dire.
 - Autres types : `audio` (`auteur`, `texte`), `image` (`fichier`). `chiffre` accepte `max` (jauge).
 - Options : `couleurs`, `soustitres` [{"d":0,"f":2,"texte":""}] ; par scène `palette`, `at_titre`, `at_corps`, `pas`. Omettre `voix` sans voix off.
 
-# 4. Rendu
+# Scènes avancées (version 2)
+- Global : `format` "9:16" (défaut) ou "16:9" (demander seulement si la personne parle de YouTube, site ou horizontal) ; `fond` "vagues" (défaut) ou "halos".
+- Par scène : `transition` zoom, glisse, balayage, bascule, fondu (sinon alternance) ; `camera` zoom, recul, fixe ; `incline` true (carte en 3D).
+- `chat` : `texte`, `reponse` (curseur et clic inclus).
+- `site` : `menu`, `accroche`, `bouton`, `apres` (couleur #rrggbb qui change en cours de scène).
+- `ordinateur` : `texte` ou `fichier`. `lecteur` : `morceau`, `artiste`, `fichier`.
+- `interrupteurs` : `items` (4 au plus). `courbe` : `points` (vraies données seulement), `libelle`.
+- `galerie` : `fichiers` (2 à 6 images de l'utilisateur).
+- `avantapres` : `avant`, `apres` (textes) ou `avant_fichier`, `apres_fichier`.
+- `fin` accepte `logo` (fichier). Ne pas imiter la marque d'autrui.
+
+# Publicité produit, typographie, direction (version 3)
+Lire `references/nouveautes.md` avant d'utiliser : type `produit` (3D), `direction`, `typo`, `profondeur`, transitions `auto`, `narration`.
+
+# 4. Storyboard, calage, contrôle
+1. Mettre `duree_cible` et, avec voix, une `narration` par scène.
+2. `python scripts/make.py video.json storyboard.md --storyboard` : montrer un résumé en quelques lignes, attendre l'accord (sauf si la personne a dit « choisis pour moi »).
+3. Voix reçue : `python scripts/make.py --caler video.json` (règle durées et sous-titres mot à mot ; remplace le réglage manuel de la section 2).
+4. `CONTRÔLE ÉCHOUÉ` : corriger les lignes citées. `--forcer` seulement si la personne accepte le défaut après explication.
+
+# 5. Rendu
+- Si la commande affiche `À SUIVRE`, relancer exactement la même commande jusqu'à `OK`, sans rien modifier ni commenter.
 1. `python scripts/make.py video.json apercu.png --apercu`, regarder l'image, corriger.
 2. `python scripts/make.py video.json video.mp4`, puis livrer la vidéo.
 
-# 5. Retouches (obligatoire après chaque vidéo livrée)
+# 6. Retouches (obligatoire après chaque vidéo livrée)
 Après la vidéo, demander (avec `ask_user_input_v0` si disponible) : « La vidéo te plaît, ou veux-tu des retouches ? » (Elle me plaît / Je veux des retouches).
 - Retouches : demander de les décrire (texte, couleur, moment, vitesse, son), attendre, puis modifier **seulement** les lignes concernées de `video.json`, faire le rendu et reposer la question.
 - Si une retouche dépasse ce que permet `video.json`, le dire et proposer la solution la plus proche avant de toucher au code.
